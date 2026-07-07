@@ -1,0 +1,327 @@
+/* ---- Design tokens ---- */
+:root {
+    --coral: #ff5a5f;
+    --teal: #00b8a9;
+    --sunshine: #ffde59;
+    --ink: #1c1c28;
+    --paper: #fffaf0;
+    --card-bg: #ffffff;
+    --radius: 1.2rem;
+    --gap: clamp(1rem, 2vw, 2rem);
+    --max-width: 1200px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--gap);
+}
+
+h1, h2, h3 {
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+/* ---- Header / Nav ---- */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem var(--gap);
+    background: var(--ink);
+}
+
+.logo {
+    color: var(--sunshine);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    border-color: var(--coral);
+}
+
+/* ---- Hero ---- */
+.hero {
+    background: linear-gradient(135deg, var(--coral), var(--teal));
+    color: #fff;
+    padding: clamp(2rem, 6vw, 5rem) var(--gap);
+    border-radius: var(--radius);
+    text-align: center;
+    margin-top: var(--gap);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 0.75rem;
+}
+
+.hero p {
+    max-width: 42rem;
+    margin: 0 auto 1.5rem;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--sunshine);
+    color: var(--ink);
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+/* ---- Card grid (Flexbox) ---- */
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    margin-top: 1.5rem;
+}
+
+.member-card {
+    flex: 1 1 260px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.avatar {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: calc(var(--radius) - 0.4rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: #fff;
+}
+
+.avatar-0 { background: var(--coral); }
+.avatar-1 { background: var(--teal); }
+.avatar-2 { background: #7a5cff; }
+
+.discipline-tag {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+}
+
+/* ---- Masonry gallery (CSS Grid) ---- */
+.masonry {
+    columns: 1;
+    column-gap: var(--gap);
+    margin-top: 1.5rem;
+}
+
+.masonry-item {
+    display: block;
+    position: relative;
+    margin-bottom: var(--gap);
+    break-inside: avoid;
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.avatar-tile {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+}
+
+.avatar-tile.avatar-lg {
+    aspect-ratio: 1 / 1;
+    max-width: 12rem;
+    margin: 0 auto 1rem;
+    border-radius: var(--radius);
+}
+
+.masonry-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: #fff;
+    padding: 0.75rem;
+    font-weight: 700;
+}
+
+/* ---- CSS-only lightbox via :target ---- */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,28,40,0.92);
+    z-index: 10;
+    padding: var(--gap);
+    overflow-y: auto;
+}
+
+.lightbox:target { display: block; }
+
+.lightbox-content {
+    max-width: 40rem;
+    margin: 2rem auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: var(--gap);
+    text-align: center;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    color: #fff;
+    font-size: 2rem;
+    text-decoration: none;
+    line-height: 1;
+}
+
+/* ---- Comparison grid (CSS Grid, information design feature) ---- */
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.compare-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.compare-row span[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--coral);
+}
+
+.compare-head {
+    display: none;
+}
+
+/* ---- Form ---- */
+.commission-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 32rem;
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    padding: var(--gap);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.commission-form label { font-weight: 700; }
+
+.commission-form input,
+.commission-form select,
+.commission-form textarea {
+    padding: 0.6rem 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 0.6rem;
+    font: inherit;
+}
+
+.commission-form input:focus,
+.commission-form select:focus,
+.commission-form textarea:focus {
+    outline: none;
+    border-color: var(--coral);
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-top: 1.5rem;
+    font-weight: 600;
+}
+
+.alert.success { background: #d6f5ea; color: #05664f; }
+.alert.error { background: #ffe1e1; color: #8a1f1f; }
+.alert.error ul { margin: 0; padding-left: 1.2rem; }
+
+/* ---- Footer ---- */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* ---- Breakpoint 1: tablet (600px) ---- */
+@media (min-width: 600px) {
+    .masonry { columns: 2; }
+
+    .compare-head { display: grid; }
+
+    .compare-row {
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+    }
+
+    .compare-row span[data-label]::before { content: ""; }
+}
+
+/* ---- Breakpoint 2: desktop (1024px) ---- */
+@media (min-width: 1024px) {
+    .masonry { columns: 3; }
+
+    .hero { padding: 5rem var(--gap); }
+}
