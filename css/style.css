@@ -148,7 +148,16 @@ h1, h2, h3 {
     border-radius: 999px;
 }
 
-/* ---- Masonry gallery (CSS Grid) ---- */
+/* ---- Footer ---- */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* ---- Masonry gallery ---- */
 .masonry {
     columns: 1;
     column-gap: var(--gap);
@@ -224,104 +233,4 @@ h1, h2, h3 {
     font-size: 2rem;
     text-decoration: none;
     line-height: 1;
-}
-
-/* ---- Comparison grid (CSS Grid, information design feature) ---- */
-.compare-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-.compare-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    padding: 1rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-}
-
-.compare-row span[data-label]::before {
-    content: attr(data-label) ": ";
-    font-weight: 700;
-    color: var(--coral);
-}
-
-.compare-head {
-    display: none;
-}
-
-/* ---- Form ---- */
-.commission-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    max-width: 32rem;
-    margin-top: 1.5rem;
-    background: var(--card-bg);
-    padding: var(--gap);
-    border-radius: var(--radius);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-}
-
-.commission-form label { font-weight: 700; }
-
-.commission-form input,
-.commission-form select,
-.commission-form textarea {
-    padding: 0.6rem 0.8rem;
-    border: 2px solid #ddd;
-    border-radius: 0.6rem;
-    font: inherit;
-}
-
-.commission-form input:focus,
-.commission-form select:focus,
-.commission-form textarea:focus {
-    outline: none;
-    border-color: var(--coral);
-}
-
-.alert {
-    padding: 1rem;
-    border-radius: var(--radius);
-    margin-top: 1.5rem;
-    font-weight: 600;
-}
-
-.alert.success { background: #d6f5ea; color: #05664f; }
-.alert.error { background: #ffe1e1; color: #8a1f1f; }
-.alert.error ul { margin: 0; padding-left: 1.2rem; }
-
-/* ---- Footer ---- */
-.site-footer {
-    text-align: center;
-    padding: 1.5rem;
-    background: var(--ink);
-    color: #fff;
-    font-size: 0.9rem;
-}
-
-/* ---- Breakpoint 1: tablet (600px) ---- */
-@media (min-width: 600px) {
-    .masonry { columns: 2; }
-
-    .compare-head { display: grid; }
-
-    .compare-row {
-        grid-template-columns: repeat(5, 1fr);
-        align-items: center;
-    }
-
-    .compare-row span[data-label]::before { content: ""; }
-}
-
-/* ---- Breakpoint 2: desktop (1024px) ---- */
-@media (min-width: 1024px) {
-    .masonry { columns: 3; }
-
-    .hero { padding: 5rem var(--gap); }
 }
