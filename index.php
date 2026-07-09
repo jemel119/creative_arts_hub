@@ -16,7 +16,7 @@ require 'includes/nav.php';
             <div class="card-grid">
                 <?php foreach (array_slice($members, 0, 3) as $m): ?>
                 <article class="member-card">
-                    <div class="avatar avatar-<?= $m['id'] % 3 ?>"><?= initials($m['name']) ?></div>
+                    <img class="avatar" src="<?= htmlspecialchars($m['img']) ?>" alt="<?= htmlspecialchars($m['name']) ?>">
                     <h3><?= htmlspecialchars($m['name']) ?></h3>
                     <p class="discipline-tag"><?= htmlspecialchars($m['discipline']) ?></p>
                 </article>

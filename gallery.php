@@ -13,7 +13,7 @@ require 'includes/nav.php';
         <div class="masonry">
             <?php foreach ($members as $m): ?>
             <a href="#member-<?= (int)$m['id'] ?>" class="masonry-item">
-                <div class="avatar-tile avatar-<?= $m['id'] % 3 ?>"><?= initials($m['name']) ?></div>
+                <img class="avatar-tile" src="<?= htmlspecialchars($m['img']) ?>" alt="<?= htmlspecialchars($m['name']) ?>">
                 <span class="masonry-caption"><?= htmlspecialchars($m['name']) ?></span>
             </a>
             <?php endforeach; ?>
@@ -23,7 +23,7 @@ require 'includes/nav.php';
         <div id="member-<?= (int)$m['id'] ?>" class="lightbox">
             <a href="#" class="lightbox-close" aria-label="Close">&times;</a>
             <div class="lightbox-content">
-                <div class="avatar-tile avatar-<?= $m['id'] % 3 ?> avatar-lg"><?= initials($m['name']) ?></div>
+                <img class="avatar-tile avatar-lg" src="<?= htmlspecialchars($m['img']) ?>" alt="<?= htmlspecialchars($m['name']) ?>">
                 <h2><?= htmlspecialchars($m['name']) ?></h2>
                 <p class="discipline-tag"><?= htmlspecialchars($m['discipline']) ?></p>
                 <p><?= htmlspecialchars($m['bio']) ?></p>

@@ -4,46 +4,45 @@ $members = [
         'id' => 1,
         'name' => 'Maya Ortiz',
         'discipline' => 'Ceramics',
-        'bio' => 'Wheel-thrown stoneware with hand-carved surface patterns inspired by desert textures.'
+        'bio' => 'Wheel-thrown stoneware with hand-carved surface patterns inspired by desert textures.',
+        'img' => 'images/member1.jpg'
     ],
     [
         'id' => 2,
         'name' => 'Devon Clark',
         'discipline' => 'Woodworking',
-        'bio' => 'Reclaimed-wood furniture builder focused on joinery over hardware.'
+        'bio' => 'Reclaimed-wood furniture builder focused on joinery over hardware.',
+        'img' => 'images/member2.jpg'
     ],
     [
         'id' => 3,
         'name' => 'Priya Nandan',
         'discipline' => 'Illustration',
-        'bio' => 'Bold gouache illustrator working in editorial and album-cover art.'
+        'bio' => 'Bold gouache illustrator working in editorial and album-cover art.',
+        'img' => 'images/member3.jpg'
     ],
     [
         'id' => 4,
         'name' => 'Sam Okafor',
         'discipline' => 'Photography',
-        'bio' => 'Analog street photographer shooting exclusively on 35mm film.'
+        'bio' => 'Analog street photographer shooting exclusively on 35mm film.',
+        'img' => 'images/member4.jpg'
     ],
     [
         'id' => 5,
         'name' => 'Lena Buch',
         'discipline' => 'Weaving',
-        'bio' => 'Fiber artist building large-scale wall hangings on a floor loom.'
+        'bio' => 'Fiber artist building large-scale wall hangings on a floor loom.',
+        'img' => 'images/member5.jpg'
     ],
     [
         'id' => 6,
         'name' => 'Theo Marsh',
         'discipline' => 'Printmaking',
-        'bio' => 'Linocut and screen-print artist producing limited-run poster editions.'
+        'bio' => 'Linocut and screen-print artist producing limited-run poster editions.',
+        'img' => 'images/member6.jpg'
     ]
 ];
-
-function initials($name) {
-    $parts = explode(' ', trim($name));
-    $first = mb_substr($parts[0], 0, 1);
-    $last  = count($parts) > 1 ? mb_substr(end($parts), 0, 1) : '';
-    return strtoupper($first . $last);
-}
 
 $disciplines = [
     [
